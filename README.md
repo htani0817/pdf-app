@@ -17,7 +17,7 @@ Windows 向けの PDF 編集アプリです。PDF を開いて書き込む・ペ
 ファイルはこの PC の中だけで扱い、インターネットにも社内のネットワークにもつなぎません。1GB を超える PDF でも、必要な範囲だけを読み込んで開きます。
 
 > [!NOTE]
-> 1.0.0-beta はベータ版です。動作を確かめていない部分は「[動作環境と制限](#動作環境と制限)」にまとめています。
+> 1.0.0-beta.2 はベータ版です。動作を確かめていない部分は「[動作環境と制限](#動作環境と制限)」にまとめています。
 
 [English summary](#english)
 
@@ -168,4 +168,4 @@ pdf-app/
 
 pdf-app is a PDF editor for Windows built with Tauri 2. It can annotate, write text and images, fill and create forms, redact, add watermarks, page numbers and bookmarks, OCR (Japanese and English), reorganize pages, split, merge and compare two versions of a PDF. It opens files over 1 GB by reading only the ranges it needs. It never connects to the network; this was checked with packet capture and connection auditing. Office files can be converted to PDF when Microsoft 365 or LibreOffice is installed (the Microsoft 365 path is not yet tested). The UI is Japanese only.
 
-Download `pdf-app-<version>-windows-x64.zip` from [Releases](https://github.com/htani0817/pdf-app/releases), extract it and run `pdf-app.exe`. It requires Windows 10/11 x64 and the WebView2 runtime. The executable is not code-signed, so SmartScreen may warn you on first launch. Version 1.0.0-beta is a beta. Licensed under the [MIT License](LICENSE).
+Download `pdf-app-<version>-windows-x64.zip` from [Releases](https://github.com/htani0817/pdf-app/releases), extract it and run `pdf-app.exe`. It requires Windows 10/11 x64 and the WebView2 runtime. The executable is not code-signed, so SmartScreen may warn you on first launch. Version 1.0.0-beta.2 is a beta. Licensed under the [MIT License](LICENSE).
