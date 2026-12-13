@@ -365,6 +365,9 @@ export function createEditor({ onOpenChange, onSendTo } = {}) {
     objects.renderAll();
     const g = viewer.pages[0].geom;
     thumbs.show(state.pdf, g.h / g.w);
+    // 開いたときは本文の最初のページが出るのを待つ(onFirstDraw)。版が替わっただけならすぐ描く
+    // (ページの整理の画面では本文が隠れていて、最初のページの合図が来ない)
+    if (kind !== 'load') thumbs.start();
     pageAll.textContent = `/ ${count}`;
     showDocMeta();
     if (kind === 'load') {
