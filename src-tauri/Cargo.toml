@@ -1,6 +1,6 @@
 [package]
 name = "pdf-app"
-version = "1.0.0-beta"
+version = "1.0.0-beta.2"
 description = "PDF編集アプリ（仮の名前）"
 edition = "2021"
 license = "MIT"
