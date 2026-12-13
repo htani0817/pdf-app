@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>pdf-app</title>
+<link rel="stylesheet" href="styles/tokens.css">
+<link rel="stylesheet" href="styles/app.css">
+<link rel="stylesheet" href="styles/edit.css">
+<link rel="stylesheet" href="styles/pages.css">
+<script type="module" src="shell/app.js"></script>
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+  <defs>
+    <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M9.5 5v14"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><path d="M6 4.5l12 6.2-5.2 1.6-2.3 5.2z"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M6 6.5h12M12 6.5v11.5M9.5 18h5"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M15.5 5.5l3 3L9 18l-4 1 1-4z"/><path d="M13.5 7.5l3 3"/></symbol>
+    <symbol id="i-marker" viewBox="0 0 24 24"><path d="M14 4.5l5.5 5.5-7 7H7v-5.5z"/><path d="M4 20h9"/></symbol>
+    <symbol id="i-shape" viewBox="0 0 24 24"><rect x="4" y="9" width="10" height="10" rx="1.5"/><circle cx="15.5" cy="8.5" r="4.5"/></symbol>
+    <symbol id="i-sign" viewBox="0 0 24 24"><path d="M3.5 16.5c2-4 3.5-9 5.5-9 2.5 0-1.5 9 1 9 1.5 0 2.5-3 4-3s1 3 2.5 3 2-1 4-1"/><path d="M3.5 20h17"/></symbol>
+    <symbol id="i-redact" viewBox="0 0 24 24"><path d="M4 7h16M4 12h5M4 17h16"/><rect x="11" y="10" width="9" height="4" rx=".8" fill="currentColor"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 5h14v10l-4 4H5z"/><path d="M15 19v-4h4"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 7L5 11l4 4"/><path d="M5 11h9a5 5 0 010 10h-2"/></symbol>
+    <symbol id="i-redo" viewBox="0 0 24 24"><path d="M15 7l4 4-4 4"/><path d="M19 11h-9a5 5 0 000 10h2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M6 12h.01M12 12h.01M18 12h.01" stroke-width="2.6"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M14.5 6.5L9 12l5.5 5.5"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M9.5 6.5L15 12l-5.5 5.5"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24"><path d="M6.5 14.5L12 9l5.5 5.5"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M6.5 9.5L12 15l5.5-5.5"/></symbol>
+    <symbol id="w-min" viewBox="0 0 10 10"><path d="M0 5h10"/></symbol>
+    <symbol id="w-max" viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" rx="1"/></symbol>
+    <symbol id="w-restore" viewBox="0 0 10 10"><rect x=".5" y="2.5" width="7" height="7" rx="1"/><path d="M2.5 2.5V1.5a1 1 0 011-1h5a1 1 0 011 1v5a1 1 0 01-1 1h-1"/></symbol>
+    <symbol id="w-close" viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10"/></symbol>
+  </defs>
+</svg>
+
+<div class="app is-empty" id="app" data-mode="edit">
+  <header class="toolbar" data-drag="deep">
+    <div class="tb-left">
+      <button class="icon-btn" id="btnSide" aria-label="サイドバーを隠す" aria-pressed="true" disabled><svg class="i"><use href="#i-sidebar"/></svg></button>
+      <div class="doc-name"><strong id="docTitle"></strong><span id="docMeta"></span></div>
+    </div>
+    <nav class="segment" role="tablist" aria-label="作業の切り替え" id="segment">
+      <span class="thumb" aria-hidden="true"></span>
+      <button role="tab" aria-selected="true" data-mode="edit">編集</button>
+      <button role="tab" aria-selected="false" data-mode="split">分割</button>
+      <button role="tab" aria-selected="false" data-mode="merge">結合</button>
+      <button role="tab" aria-selected="false" data-mode="compare">比較</button>
+    </nav>
+    <div class="tb-right">
+      <button class="icon-btn" id="btnFind" aria-label="文書の中を探す（Ctrl+F）" title="文書の中を探す（Ctrl+F）" aria-pressed="false" disabled><svg class="i"><use href="#i-search"/></svg></button>
+      <button class="btn primary" id="btnSave" title="保存（Ctrl+S）" disabled>保存</button>
+      <div class="caption" aria-label="窓の操作">
+        <button id="wMin" aria-label="最小化"><svg class="i"><use href="#w-min"/></svg></button>
+        <button id="wMax" aria-label="最大化"><svg class="i maxi"><use href="#w-max"/></svg><svg class="i restore"><use href="#w-restore"/></svg></button>
+        <button id="wClose" class="close" aria-label="閉じる"><svg class="i"><use href="#w-close"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <div class="body">
+    <aside class="sidebar" aria-label="ページの一覧">
+      <div class="side-head">ページ</div>
+      <div class="thumbs" id="thumbs"></div>
+    </aside>
+
+    <main class="canvas ed-scroll" id="canvas" tabindex="0" aria-label="文書">
+      <div class="floating markup hidden" id="markup" role="toolbar" aria-label="よく使う道具"></div>
+      <div class="ed-pages" id="pages"></div>
+      <div class="ed-organize" id="organize" hidden></div>
+      <div class="empty" id="empty">
+        <div class="drop" id="drop">
+          <div class="sheet" aria-hidden="true"></div>
+          <h1>PDF をここに置く</h1>
+          <p>置くか選ぶと、ここで開きます。PNG・JPEG・WebP は 1 ページの PDF に、Word・Excel・PowerPoint は、Microsoft 365 または LibreOffice があれば PDF にして開けます。</p>
+          <button class="btn primary" id="btnOpen">ファイルを選ぶ</button>
+        </div>
+      </div>
+    </main>
+
+    <aside class="inspector" id="inspector" aria-label="道具と設定">
+      <div class="insp-inner" id="insp"></div>
+    </aside>
+  </div>
+
+  <section class="mode-view" id="view-split" aria-label="分割" hidden></section>
+  <section class="mode-view" id="view-merge" aria-label="結合" hidden></section>
+  <section class="mode-view" id="view-compare" aria-label="比較" hidden></section>
+
+  <div class="floating zoombar" id="zoombar" hidden></div>
+  <div class="floating ed-pending-box" id="pendingBox" hidden></div>
+  <div class="floating ed-find" id="find" role="search" hidden></div>
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+</div>
+<div id="printArea" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status"></div>
+</body>
+</html>

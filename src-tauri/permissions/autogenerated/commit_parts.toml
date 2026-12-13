@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-commit-parts"
+description = "Enables the commit_parts command without any pre-configured scope."
+commands.allow = ["commit_parts"]
+
+[[permission]]
+identifier = "deny-commit-parts"
+description = "Denies the commit_parts command without any pre-configured scope."
+commands.deny = ["commit_parts"]

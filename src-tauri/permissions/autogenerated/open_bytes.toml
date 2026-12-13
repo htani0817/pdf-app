@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-open-bytes"
+description = "Enables the open_bytes command without any pre-configured scope."
+commands.allow = ["open_bytes"]
+
+[[permission]]
+identifier = "deny-open-bytes"
+description = "Denies the open_bytes command without any pre-configured scope."
+commands.deny = ["open_bytes"]

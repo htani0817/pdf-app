@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-chrome-info"
+description = "Enables the chrome_info command without any pre-configured scope."
+commands.allow = ["chrome_info"]
+
+[[permission]]
+identifier = "deny-chrome-info"
+description = "Denies the chrome_info command without any pre-configured scope."
+commands.deny = ["chrome_info"]

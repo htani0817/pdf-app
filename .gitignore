@@ -1,0 +1,7 @@
+# ビルドの出力（ふだんは %LOCALAPPDATA%/cargo-target/pdf-app に出す）
+/src-tauri/target/
+# tauri-build がビルドのたびに作り直すもの
+/src-tauri/gen/
+# 配布用の ZIP
+/dist/
+*.zip

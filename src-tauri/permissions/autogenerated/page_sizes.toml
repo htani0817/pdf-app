@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-page-sizes"
+description = "Enables the page_sizes command without any pre-configured scope."
+commands.allow = ["page_sizes"]
+
+[[permission]]
+identifier = "deny-page-sizes"
+description = "Denies the page_sizes command without any pre-configured scope."
+commands.deny = ["page_sizes"]

@@ -1,0 +1,56 @@
+[package]
+name = "pdf-app"
+version = "1.0.0-beta"
+description = "PDF編集アプリ（仮の名前）"
+edition = "2021"
+license = "MIT"
+publish = false
+
+[[bin]]
+name = "pdf-app"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2.7", features = [] }
+
+[dependencies]
+# 3.0 は alpha なので 2 系を使う
+tauri = { version = "2.12", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+window-vibrancy = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# ページの組み替え・分割・結合（ページの中身は読み直さず、木だけを組み直す）
+lopdf = "0.48"
+# 元のファイルをメモリに読み込まず、写して読む（1GB でもメモリが膨らまない）
+memmap2 = "0.9"
+# ZIP の CRC を数える（圧縮はしない）
+flate2 = "1"
+
+[target.'cfg(windows)'.dependencies]
+# window-vibrancy と同じ版に合わせる
+windows-sys = { version = "0.60", features = [
+    "Win32_Foundation",
+    "Win32_Security",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_JobObjects",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+] }
+# Microsoft 365 のアプリを COM（IDispatch）で動かす。tauri（webview2-com）と同じ版に合わせる
+windows = { version = "0.62", features = [
+    "Win32_Foundation",
+    "Win32_System_Com",
+    "Win32_System_Ole",
+    "Win32_System_Variant",
+] }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"

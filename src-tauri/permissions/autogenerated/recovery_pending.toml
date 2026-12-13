@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-recovery-pending"
+description = "Enables the recovery_pending command without any pre-configured scope."
+commands.allow = ["recovery_pending"]
+
+[[permission]]
+identifier = "deny-recovery-pending"
+description = "Denies the recovery_pending command without any pre-configured scope."
+commands.deny = ["recovery_pending"]

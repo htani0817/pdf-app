@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-snap-overlay"
+description = "Enables the snap_overlay command without any pre-configured scope."
+commands.allow = ["snap_overlay"]
+
+[[permission]]
+identifier = "deny-snap-overlay"
+description = "Denies the snap_overlay command without any pre-configured scope."
+commands.deny = ["snap_overlay"]

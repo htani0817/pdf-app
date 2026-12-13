@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-split-save"
+description = "Enables the split_save command without any pre-configured scope."
+commands.allow = ["split_save"]
+
+[[permission]]
+identifier = "deny-split-save"
+description = "Denies the split_save command without any pre-configured scope."
+commands.deny = ["split_save"]

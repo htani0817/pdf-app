@@ -1,0 +1,55 @@
+/* デザインの値。設計書 13 章の値をそのまま使う（アクセントは B 藍）。
+   ライトとダークは Windows の設定に合わせる。 */
+:root {
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --t-cap: 12px; --t-body: 13px; --t-sub: 15px; --t-title: 20px; --t-hero: 28px;
+  --r-win: 8px; --r-panel: 10px; --r-ctl: 6px; --r-page: 2px;
+  --ease: cubic-bezier(.2, .9, .25, 1);
+  --d-s: 200ms; --d-m: 320ms;
+  --ui: "Segoe UI Variable Text", "Segoe UI", "Yu Gothic UI", "Meiryo UI", sans-serif;
+
+  /* ライト */
+  --chrome: rgb(243 243 245 / .55);  /* マイカの上に重ねる、ツールバーとサイドバーの色 */
+  --chrome-solid: #F3F3F5;           /* マイカが無いときの色 */
+  --line: rgb(0 0 0 / .07);
+  --canvas: #ECECEE;
+  --panel: #FFFFFF;
+  --text: #1D1D1F;
+  --muted: #6E6E73;
+  --faint: #AEAEB2;
+  --fill: rgb(0 0 0 / .05);
+  --fill-2: rgb(0 0 0 / .09);
+  --shadow: 0 1px 2px rgb(0 0 0 / .08), 0 8px 24px rgb(0 0 0 / .08);
+  --paper-line: rgb(0 0 0 / .12);
+  --accent: #4F46C8;
+  --on-accent: #FFFFFF;
+  --danger: #D70015;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --chrome: rgb(32 32 34 / .5);
+    --chrome-solid: #202022;
+    --line: rgb(255 255 255 / .08);
+    --canvas: #1C1C1E;
+    --panel: #2C2C2E;
+    --text: #F5F5F7;
+    --muted: #A1A1A6;
+    --faint: #636366;
+    --fill: rgb(255 255 255 / .07);
+    --fill-2: rgb(255 255 255 / .12);
+    --shadow: 0 1px 2px rgb(0 0 0 / .4), 0 8px 24px rgb(0 0 0 / .35);
+    --paper-line: rgb(0 0 0 / .5);
+    --accent: #8B84FF;
+    --on-accent: #111111;
+    --danger: #FF6961;
+    color-scheme: dark;
+  }
+}
+
+:root { --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --d-s: 0ms; --d-m: 0ms; }
+}

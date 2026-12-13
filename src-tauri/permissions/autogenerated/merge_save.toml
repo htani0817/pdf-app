@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-merge-save"
+description = "Enables the merge_save command without any pre-configured scope."
+commands.allow = ["merge_save"]
+
+[[permission]]
+identifier = "deny-merge-save"
+description = "Denies the merge_save command without any pre-configured scope."
+commands.deny = ["merge_save"]
